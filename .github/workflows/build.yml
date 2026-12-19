@@ -1,8 +1,7 @@
 name: Build executables
 
 # Packaging is slow (Nuitka compiles the whole dependency graph to C), so this
-# does not run on every push. It runs on demand, on release tags, and nightly so
-# a break in the packaged build is caught within a day rather than at release.
+# runs on demand, on release tags, and on packaging branch pushes.
 on:
   workflow_dispatch:
     inputs:
@@ -31,8 +30,6 @@ on:
       - "docs/**"
       - "tests/**"
       - "**/*.md"
-  schedule:
-    - cron: "0 3 * * *"
 
 permissions:
   contents: read
